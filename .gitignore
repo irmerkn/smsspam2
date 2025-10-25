@@ -1,0 +1,24 @@
+# Flutter / Dart
+.dart_tool/
+.packages
+.flutter-plugins
+.flutter-plugins-dependencies
+.melos_tool/
+.pub-cache/
+.pub/
+*.lock
+
+# IDE
+.idea/
+.vscode/
+*.iml
+
+# Build outputs
+build/
+ios/Pods/
+macos/Pods/
+android/.gradle/
+android/local.properties
+
+# OS
+.DS_Store
