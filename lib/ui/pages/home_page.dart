@@ -5,6 +5,11 @@ import '../../analyzer/combine_risks.dart';
 import '../../core/models/analysis_result.dart';
 import '../widgets/risk_result_card.dart';
 import '../../theme/app_theme.dart';
+import 'about_page.dart';
+import 'help_page.dart';
+import 'settings_page.dart';
+import 'history_page.dart';
+import 'main_navigator.dart';
 
 class HomePage extends StatefulWidget {
   const HomePage({super.key});

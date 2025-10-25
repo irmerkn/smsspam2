@@ -1,5 +1,4 @@
 import 'package:flutter/material.dart';
-import 'home_page.dart';
 
 class StartPage extends StatefulWidget {
   const StartPage({super.key});
@@ -12,30 +11,20 @@ class _StartPageState extends State<StartPage> {
   @override
   void initState() {
     super.initState();
-    // 3 saniye bekle, sonra HomePage'e yönlendir
+    // 3 sn bekle, sonra menülü ana navigasyona geç
     Future.delayed(const Duration(seconds: 3), () {
-      Navigator.pushReplacement(
-        context,
-        PageRouteBuilder(
-          pageBuilder: (_, __, ___) => const HomePage(),
-          transitionsBuilder: (_, animation, __, child) {
-            // Yumuşak fade animasyonu
-            return FadeTransition(opacity: animation, child: child);
-          },
-          transitionDuration: const Duration(milliseconds: 700),
-        ),
-      );
+      Navigator.pushReplacementNamed(context, '/main');
     });
   }
 
   @override
   Widget build(BuildContext context) {
-    return Scaffold(
-      backgroundColor: const Color(0xFF2B3E50),
+    return const Scaffold(
+      backgroundColor: Color(0xFF2B3E50),
       body: Center(
         child: Column(
           mainAxisAlignment: MainAxisAlignment.center,
-          children: const [
+          children: [
             Icon(Icons.security, color: Colors.white, size: 100),
             SizedBox(height: 20),
             Text(
@@ -45,6 +34,7 @@ class _StartPageState extends State<StartPage> {
                 fontSize: 26,
                 fontWeight: FontWeight.bold,
               ),
+              textAlign: TextAlign.center,
             ),
             SizedBox(height: 10),
             Text(

@@ -1,7 +1,8 @@
 import 'package:flutter/material.dart';
 import 'theme/app_theme.dart';
-import 'ui/pages/home_page.dart';
 import 'ui/pages/start_page.dart';
+import 'ui/pages/home_page.dart';
+import 'ui/pages/main_navigator.dart';
 
 void main() {
   runApp(const SmsRiskAnalyzerApp());
@@ -16,12 +17,11 @@ class SmsRiskAnalyzerApp extends StatelessWidget {
       debugShowCheckedModeBanner: false,
       title: 'SMS Güvenlik Analizi',
       theme: AppTheme.light,
-      // 🔹 Başlangıç sayfası artık giriş (StartPage)
-      home: const StartPage(),
-      // (isteğe bağlı) Rota haritası:
+      home: const StartPage(), // Splash / giriş
       routes: {
-        '/home': (_) => const HomePage(),
         '/start': (_) => const StartPage(),
+        '/home': (_) => const HomePage(),
+        '/main': (_) => const MainNavigator(), // Bottom bar'lı ana navigasyon
       },
     );
   }
